@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Méthode SPIN - Guide de Visite</title>
+    
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Formulaire d'identification */
+        .identification-form {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .identification-form h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .form-group input:focus {
+            outline: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Sections SPIN */
+        .spin-section {
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .spin-header {
+            padding: 20px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .spin-header:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .spin-header:active {
+            transform: scale(0.98);
+        }
+
+        .situation .spin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .problemes .spin-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .implications .spin-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .needpayoff .spin-header {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .spin-icon {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+            font-weight: bold;
+        }
+
+        .spin-section.active .spin-icon {
+            transform: rotate(45deg);
+        }
+
+        .spin-content {
+            max-height: 0;
+            overflow: hidden;
+            background: #f8f9fa;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .spin-section.active .spin-content {
+            max-height: 5000px;
+        }
+
+        .questions-list {
+            padding: 25px;
+        }
+
+        .questions-list h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        /* Question avec zone de réponse */
+        .question-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-text {
+            color: #333;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .answer-area {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .answer-area:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: #fafafa;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        /* Boutons d'action */
+        .action-buttons {
+            margin-top: 30px;
+            text-align: center;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-finaliser {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+
+        .btn-nouvelle {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Message de confirmation */
+        .confirmation-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            text-align: center;
+            max-width: 400px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .confirmation-message.active {
+            display: block;
+        }
+
+        .confirmation-message h2 {
+            color: #43e97b;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .confirmation-message p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .confirmation-message button {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .confirmation-message button:hover {
+            background: #5568d3;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translate(-50%, -60%);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%);
+                opacity: 1;
+            }
+        }
+
+        /* Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Indicateur de sauvegarde */
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #43e97b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+        }
+
+        /* Loader pour l'envoi */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        .loader.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .spin-header {
+                font-size: 16px;
+                padding: 15px;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Méthode SPIN</h1>
+            <p>Guide de visite client</p>
+        </div>
+
+        <!-- Formulaire d'identification -->
+        <div class="identification-form">
+            <h2>🏢 Informations de la visite</h2>
+            <div class="form-group">
+                <label for="societe">Nom de la société :</label>
+                <input type="text" id="societe" placeholder="Ex: XPR Distribution">
+            </div>
+            <div class="form-group">
+                <label for="ville">Ville :</label>
+                <input type="text" id="ville" placeholder="Ex: Paris">
+            </div>
+            <div class="form-group">
+                <label for="contact">Nom du contact :</label>
+                <input type="text" id="contact" placeholder="Ex: Jean Dupont">
+            </div>
+        </div>
+
+        <!-- ÉTAPE 1 : SITUATION -->
+        <div class="spin-section situation" data-section="situation">
+            <div class="spin-header">
+                <span>1 - Situation : Découverte globale</span>
+                <span class="spin-icon">+</span>
+            </div>
+            <div class="spin-content">
+                <div class="questions-list">
+                    <h3>Questions à poser :</h3>
+                    <div class="question-item">
+                        <div class="question-text">Quel est votre fonction ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Que fabrique précisément votre société ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Sur quels marchés êtes-vous ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Comment se porte ce secteur ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Comment assurez-vous la traçabilité, le Scan de vos produits ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Quels équipements utilisez-vous ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Combien de personnes travaillent dans votre usine ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 2 : PROBLÈMES -->
+        <div class="spin-section problemes" data-section="problemes">
+            <div class="spin-header">
+                <span>2 - Problèmes : Besoins explicites/implicites</span>
+                <span class="spin-icon">+</span>
+            </div>
+            <div class="spin-content">
+                <div class="questions-list">
+                    <h3>Questions à poser :</h3>
+                    <div class="question-item">
+                        <div class="question-text">Qu'est-ce qui vous donne satisfaction dans vos terminaux mobiles actuels ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Qu'est-ce qui vous donne satisfaction dans votre système de relecture / traçabilité actuel ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Qu'est-ce qui, au contraire, ne vous satisfait pas complètement ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Avez-vous déjà pensé à l'améliorer ? Si oui de quelle manière ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Avez-vous des problèmes de ... ? <em>(Suggérer les problèmes)</em></div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Êtes-vous satisfait de ... ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 3 : IMPLICATIONS -->
+        <div class="spin-section implications" data-section="implications">
+            <div class="spin-header">
+                <span>3 - Implications : Prise de conscience <span class="badge">CLEF</span></span>
+                <span class="spin-icon">+</span>
+            </div>
+            <div class="spin-content">
+                <div class="questions-list">
+                    <h3>⚠️ Corrélation forte avec le succès de cette visite</h3>
+                    <div class="question-item">
+                        <div class="question-text">Quels sont les conséquences de ces problèmes ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Conséquences financières ? Conséquence qualité ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Conséquence sur l'image de votre société ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Conséquences sur votre productivité ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Quel effet ce problème engendre sur ... ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Est-ce que cette situation accroît vos coûts de production ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 4 : NEED PAY OFF -->
+        <div class="spin-section needpayoff" data-section="needpayoff">
+            <div class="spin-header">
+                <span>4 - Need Pay Off : Les gains <span class="badge">CLEF</span></span>
+                <span class="spin-icon">+</span>
+            </div>
+            <div class="spin-content">
+                <div class="questions-list">
+                    <h3>⚠️ Corrélation forte avec le succès de cette visite</h3>
+                    <div class="question-item">
+                        <div class="question-text">Qu'est-ce que vous gagneriez à résoudre ces problèmes ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Gains financiers ? Qualitatifs ? Autres ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Qu'est-ce que vous gagneriez à utiliser nos systèmes de relecture de code ?</div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                    <div class="question-item">
+                        <div class="question-text">Pourquoi est-il important de résoudre ce problème ? <em>(Question générale)</em></div>
+                        <textarea class="answer-area" placeholder="Notez la réponse ici..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="action-buttons">
+            <button class="btn btn-finaliser" id="btnFinaliser">✅ Finaliser et Envoyer</button>
+            <button class="btn btn-nouvelle" id="btnNouvelle">🔄 Nouvelle Visite</button>
+            
+        </div>
+
+    </div>
+
+    <!-- Overlay et message de confirmation -->
+    <div class="overlay" id="overlay"></div>
+    <div class="confirmation-message" id="confirmationMessage">
+        <h2>✅ Envoi en cours...</h2>
+        <div class="loader active"></div>
+        <p id="confirmationText">Votre compte-rendu est en cours d'envoi aux managers.</p>
+        <button id="btnCloseConfirmation" style="display:none;">Fermer</button>
+    </div>
+
+    <!-- Indicateur de sauvegarde -->
+    <div class="save-indicator" id="saveIndicator">💾 Sauvegardé automatiquement</div>
+
+    <script>
+
+    // ============================================
+    // 📦 GESTION DES SECTIONS ACCORDÉON
+    // ============================================
+    function initialiserAccordeon() {
+        const sections = document.querySelectorAll('.spin-section');
+        
+        sections.forEach(section => {
+            const header = section.querySelector('.spin-header');
+            header.replaceWith(header.cloneNode(true));
+        });
+
+        document.querySelectorAll('.spin-section').forEach(section => {
+            const header = section.querySelector('.spin-header');
+            
+            header.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const estOuvert = section.classList.contains('active');
+                
+                document.querySelectorAll('.spin-section').forEach(s => {
+                    s.classList.remove('active');
+                });
+                
+                if (!estOuvert) {
+                    section.classList.add('active');
+                }
+            });
+        });
+    }
+
+    // ============================================
+    // 💾 SAUVEGARDE AUTOMATIQUE
+    // ============================================
+    function sauvegarderDonnees() {
+        const donnees = {
+            societe: document.getElementById('societe').value,
+            ville: document.getElementById('ville').value,
+            contact: document.getElementById('contact').value,
+            reponses: []
+        };
+
+        document.querySelectorAll('.answer-area').forEach(textarea => {
+            donnees.reponses.push(textarea.value);
+        });
+
+        localStorage.setItem('spinData', JSON.stringify(donnees));
+
+        const indicator = document.getElementById('saveIndicator');
+        indicator.classList.add('show');
+        setTimeout(() => indicator.classList.remove('show'), 2000);
+    }
+
+    function chargerDonnees() {
+        const donneesJSON = localStorage.getItem('spinData');
+        if (donneesJSON) {
+            const donnees = JSON.parse(donneesJSON);
+            document.getElementById('societe').value = donnees.societe || '';
+            document.getElementById('ville').value = donnees.ville || '';
+            document.getElementById('contact').value = donnees.contact || '';
+
+            const textareas = document.querySelectorAll('.answer-area');
+            donnees.reponses.forEach((reponse, index) => {
+                if (textareas[index]) textareas[index].value = reponse;
+            });
+        }
+    }
+
+    setInterval(sauvegarderDonnees, 30000);
+
+    let saveTimeout;
+    document.querySelectorAll('input, textarea').forEach(element => {
+        element.addEventListener('input', () => {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(sauvegarderDonnees, 2000);
+        });
+    });
+
+    // ============================================
+    // 📧 FINALISATION ET ENVOI via Outlook
+    // ============================================
+    document.getElementById('btnFinaliser').addEventListener('click', () => {
+        const societe = document.getElementById('societe').value.trim();
+        if (!societe) {
+            alert('⚠️ Veuillez renseigner le nom de la société !');
+            return;
+        }
+
+        if (confirm("📧 Voulez-vous ouvrir Outlook avec le compte‑rendu prérempli ?")) {
+            envoyerEmailOutlook();
+        }
+    });
+
+
+    // ============================================
+    // 📧 ENVOI EMAIL OUTLOOK (SANS POWER AUTOMATE)
+    // ============================================
+    function envoyerEmailOutlook() {
+
+        const societe = document.getElementById("societe").value;
+        const ville = document.getElementById("ville").value;
+        const contact = document.getElementById("contact").value;
+
+        const situation = genererResumeSectionHTML('situation');
+        const problemes = genererResumeSectionHTML('problemes');
+        const implications = genererResumeSectionHTML('implications');
+        const needpayoff = genererResumeSectionHTML('needpayoff');
+
+        const destinataires = "bression@keyence.fr,lorcy@keyence.fr";
+        const objet = `Compte-rendu SPIN – ${societe}`;
+        
+        let corps =
+`📊 COMPTE-RENDU VISITE SPIN
+
+🏢 Société : ${societe}
+🏙️ Ville : ${ville}
+👤 Contact : ${contact}
+
+------------------------------------
+🟦 1. SITUATION
+------------------------------------
+${situation}
+
+------------------------------------
+🟥 2. PROBLÈMES
+------------------------------------
+${problemes}
+
+------------------------------------
+🟧 3. IMPLICATIONS
+------------------------------------
+${implications}
+
+------------------------------------
+🟩 4. NEED PAY OFF
+------------------------------------
+${needpayoff}
+`;
+
+        const mailto = `mailto:${destinataires}?cc=s.navaratnasamy@keyence.fr&subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+
+        window.location.href = mailto;
+    }
+
+    // ============================================
+    // 📄 GÉNÉRATION DU RÉSUMÉ
+    // ============================================
+    function genererResumeSectionHTML(nomSection) {
+        const section = document.querySelector(`[data-section="${nomSection}"]`);
+        const questions = section.querySelectorAll('.question-item');
+        
+        let resume = '';
+        questions.forEach(questionItem => {
+            const question = questionItem.querySelector('.question-text').textContent;
+            const reponse = questionItem.querySelector('.answer-area').value.trim();
+            
+            if (reponse) {
+                resume += `❓ ${question}\n💬 ${reponse}\n\n`;
+            }
+        });
+
+        return resume || '(Aucune réponse)';
+    }
+
+    // ============================================
+    // 🔄 NOUVELLE VISITE
+    // ============================================
+    document.getElementById('btnNouvelle').addEventListener('click', () => {
+        if (confirm("Voulez-vous vraiment démarrer une nouvelle visite ?")) {
+            localStorage.removeItem('spinData');
+            location.reload();
+        }
+    });
+
+    // ============================================
+    // 🎬 INITIALISATION
+    // ============================================
+    window.addEventListener('DOMContentLoaded', () => {
+        initialiserAccordeon();
+        chargerDonnees();
+    });
+
+</script>
+
+</body>
+</html>
